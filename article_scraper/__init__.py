@@ -4,7 +4,7 @@ from .crawl import CrawlConfig, Crawler, default_output_dir, safe_filename
 from .extract import Article, extract_article
 from .fetch import FetchError, Fetcher
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "Article",

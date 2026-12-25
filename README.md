@@ -98,7 +98,11 @@ order in `index.csv` matches the order of the files.
 Options that do nothing in the current mode are greyed out.
 
 Settings live in `%APPDATA%\ArticleScraper\settings.json` (including your last batch
-list and the dark-mode choice).
+list and the dark-mode choice). The portable exe instead keeps `settings.json` beside
+itself, in the same folder as `ArticleScraper.exe`, so the app and its settings can
+be moved together; if that folder is not writable it falls back to `%APPDATA%`.
+The save folder is yours to pick too: choose it once in *Save articles to* and it is
+remembered.
 
 ## Output format
 

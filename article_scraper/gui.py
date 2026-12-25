@@ -17,7 +17,29 @@ from .crawl import CrawlConfig, Crawler, default_output_dir
 __all__ = ["main", "ScraperApp"]
 
 APP_TITLE = "Article Scraper"
-STATE_FOLDER = Path(os.environ.get("APPDATA", Path.home())) / "ArticleScraper"
+
+
+def _state_folder() -> Path:
+    """Where ``settings.json`` lives.
+
+    The portable exe keeps its settings beside itself, so the app can be moved (or
+    carried on a stick) with its preferences.  If that folder is not writable it
+    falls back to ``%APPDATA%\\ArticleScraper``, and a source checkout always uses
+    ``%APPDATA%``.
+    """
+    if getattr(sys, "frozen", False):
+        beside = Path(sys.executable).resolve().parent
+        try:
+            probe = beside / ".write-test"
+            probe.write_text("", encoding="utf-8")
+            probe.unlink()
+            return beside
+        except OSError:
+            pass
+    return Path(os.environ.get("APPDATA", Path.home())) / "ArticleScraper"
+
+
+STATE_FOLDER = _state_folder()
 SETTINGS_FILE = STATE_FOLDER / "settings.json"
 
 DEFAULTS = {
