@@ -2,6 +2,11 @@
 setlocal
 cd /d "%~dp0"
 
+if exist "%~dp0pythonw.exe" (
+    start "" "%~dp0pythonw.exe" "%~dp0app.py"
+    goto :eof
+)
+
 where pythonw.exe >nul 2>nul
 if not errorlevel 1 (
     start "" pythonw.exe "%~dp0app.py"

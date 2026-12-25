@@ -22,18 +22,20 @@ APP_TITLE = "Article Scraper"
 def _state_folder() -> Path:
     """Where ``settings.json`` lives.
 
-    The portable exe keeps its settings beside itself, so the app can be moved (or
-    carried on a stick) with its preferences.  If that folder is not writable it
-    falls back to ``%APPDATA%\\ArticleScraper``, and a source checkout always uses
-    ``%APPDATA%``.
+    A portable copy keeps its settings beside itself, so the app can be moved (or
+    carried on a stick) with its preferences: the PyInstaller exe, or a bundle
+    whose ``pythonw.exe`` sits in the same folder as ``app.py``.  If that folder is
+    not writable it falls back to ``%APPDATA%\\ArticleScraper``; a source checkout
+    (interpreter elsewhere) also uses ``%APPDATA%``.
     """
-    if getattr(sys, "frozen", False):
-        beside = Path(sys.executable).resolve().parent
+    here = Path(__file__).resolve().parent.parent
+    exe_dir = Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False) or exe_dir == here:
         try:
-            probe = beside / ".write-test"
+            probe = exe_dir / ".write-test"
             probe.write_text("", encoding="utf-8")
             probe.unlink()
-            return beside
+            return exe_dir
         except OSError:
             pass
     return Path(os.environ.get("APPDATA", Path.home())) / "ArticleScraper"

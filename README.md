@@ -12,15 +12,26 @@ point it.
 
 ## Download (Windows, no Python needed)
 
-Grab the portable `ArticleScraper.exe` from the latest
-[release](../../releases/latest) — one file, nothing to install, no Python. Save it
-anywhere and double-click it. Windows SmartScreen may warn about an unsigned app the
-first time: *More info → Run anyway*.
+Two portable packages on the [latest release](../../releases/latest):
+
+- **`ArticleScraper-<version>-win64-portable.zip` (recommended)** — embeddable Python
+  (python.org, signed) with Tkinter and the app in one folder. Unzip anywhere and
+  double-click **`Start Scraper.bat`**. Nothing to install, no Python on your
+  machine, nothing unpacked to `%TEMP%` — the only executable is python.org's signed
+  `pythonw.exe`, so antivirus heuristics leave it alone.
+- **`ArticleScraper-<version>-win64-portable-exe.zip`** — the same app as a single
+  `ArticleScraper.exe` (PyInstaller one-file). It is unsigned, and a one-file
+  PyInstaller exe unpacks Python into `%TEMP%` at launch, so a few antivirus tools
+  flag it with generic heuristics (a false positive — `Wacatac` and friends; see
+  [PyInstaller's antivirus FAQ](https://github.com/pyinstaller/pyinstaller/blob/develop/.github/ISSUE_TEMPLATE/antivirus.md)).
+  Windows SmartScreen warns the first time: *More info → Run anyway*. If that bothers
+  you, use the zip above or run from source (`python app.py`).
 
 ## Run it
 
 | How | Command |
 | --- | --- |
+| Portable zip (recommended) | unzip, double-click `Start Scraper.bat` |
 | Portable exe | `ArticleScraper.exe` (from Releases, no Python needed) |
 | Double-click | `Start Scraper.bat` |
 | From a terminal | `python app.py` |
@@ -100,11 +111,12 @@ order in `index.csv` matches the order of the files.
 Options that do nothing in the current mode are greyed out.
 
 Settings live in `%APPDATA%\ArticleScraper\settings.json` (including your last batch
-list and the dark-mode choice). The portable exe instead keeps `settings.json` beside
-itself, in the same folder as `ArticleScraper.exe`, so the app and its settings can
-be moved together; if that folder is not writable it falls back to `%APPDATA%`.
-The save folder is yours to pick too: choose it once in *Save articles to* and it is
-remembered.
+list and the dark-mode choice) when running from source. A portable copy — the
+Python zip (`settings.json` next to `pythonw.exe`) or the single exe (`settings.json`
+next to `ArticleScraper.exe`) — keeps `settings.json` beside itself instead, so the
+app and its settings move together; if that folder is not writable it falls back to
+`%APPDATA%`. The save folder is yours to pick too: choose it once in *Save articles
+to* and it is remembered.
 
 ## Output format
 
