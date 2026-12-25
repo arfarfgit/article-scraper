@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+startup-error.log
+EXTRACTED/
+TEST/
+TEST 2/
+dist/
+build/
+*.spec
