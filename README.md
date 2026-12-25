@@ -8,6 +8,8 @@ Tkinter, the parser is a small HTML tree built on `html.parser`. No account, no
 cloud, no telemetry: everything runs on your machine and the files go where you
 point it.
 
+![Article Scraper's window](screenshot.png)
+
 ## Download (Windows, no Python needed)
 
 Grab the portable `ArticleScraper.exe` from the latest
