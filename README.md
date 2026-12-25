@@ -238,4 +238,4 @@ Crawler(config, on_log=print).run()
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Release history: [CHANGELOG.md](CHANGELOG.md).
