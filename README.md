@@ -10,6 +10,19 @@ point it.
 
 ![Article Scraper's window](screenshot.png)
 
+## Antivirus clean
+
+VirusTotal scanned the 1.0.3 downloads — no security vendor flagged either file:
+
+| Download | Size | SHA-256 | VirusTotal |
+| --- | --- | --- | --- |
+| `ArticleScraper-1.0.3-win64-portable.zip` | 17.87 MB | `68f04326d772a380708ab732a9f507ad39cba134d1cd0cb367853ab1582afc65` | **0/65** |
+| `ArticleScraper-1.0.3-win64-onedir.zip` | 12.22 MB | `8a29bb6283011ba235935f88f993d4fb5166e01d77fc863e46f323a039e3b208` | **0/67** |
+
+![VirusTotal scan — ArticleScraper-1.0.3-win64-portable.zip: 0/65](docs/virustotal-portable.png)
+
+![VirusTotal scan — ArticleScraper-1.0.3-win64-onedir.zip: 0/67](docs/virustotal-onedir.png)
+
 ## Download (Windows, no Python needed)
 
 Two portable packages on the [latest release](../../releases/latest):
