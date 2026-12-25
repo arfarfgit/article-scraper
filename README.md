@@ -19,20 +19,22 @@ Two portable packages on the [latest release](../../releases/latest):
   double-click **`Start Scraper.bat`**. Nothing to install, no Python on your
   machine, nothing unpacked to `%TEMP%` — the only executable is python.org's signed
   `pythonw.exe`, so antivirus heuristics leave it alone.
-- **`ArticleScraper-<version>-win64-portable-exe.zip`** — the same app as a single
-  `ArticleScraper.exe` (PyInstaller one-file). It is unsigned, and a one-file
-  PyInstaller exe unpacks Python into `%TEMP%` at launch, so a few antivirus tools
-  flag it with generic heuristics (a false positive — `Wacatac` and friends; see
-  [PyInstaller's antivirus FAQ](https://github.com/pyinstaller/pyinstaller/blob/develop/.github/ISSUE_TEMPLATE/antivirus.md)).
-  Windows SmartScreen warns the first time: *More info → Run anyway*. If that bothers
-  you, use the zip above or run from source (`python app.py`).
+- **`ArticleScraper-<version>-win64-onedir.zip`** — the same app with its own
+  `ArticleScraper.exe` (PyInstaller, folder build: keep `_internal\` next to the
+  exe). Unzip and run `ArticleScraper.exe`. It does not self-extract and scored
+  0/67 on VirusTotal; it is unsigned, so Windows SmartScreen may still warn the
+  first time: *More info → Run anyway*.
+
+(A single-file PyInstaller `--onefile` exe was retired: its self-extracting
+bootloader trips generic antivirus heuristics — `Wacatac` and friends — even though
+the app is harmless.)
 
 ## Run it
 
 | How | Command |
 | --- | --- |
 | Portable zip (recommended) | unzip, double-click `Start Scraper.bat` |
-| Portable exe | `ArticleScraper.exe` (from Releases, no Python needed) |
+| Portable exe (onedir) | unzip, run `ArticleScraper.exe` (keep the folder together) |
 | Double-click | `Start Scraper.bat` |
 | From a terminal | `python app.py` |
 | As a module | `python -m article_scraper` |
